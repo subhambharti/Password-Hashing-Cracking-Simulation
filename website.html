@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Compare Tool</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+        textarea { width: 90%; height: 100px; padding: 10px; margin: 10px; }
+        button { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; }
+        button:hover { background: darkgreen; }
+        #result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Paste Hashes to Compare</h2>
+
+    <label>Paste First Hash List:</label><br>
+    <textarea id="hashList1" placeholder="Enter first hash list, one per line..."></textarea><br>
+
+    <label>Paste Second Hash List:</label><br>
+    <textarea id="hashList2" placeholder="Enter second hash list, one per line..."></textarea><br>
+
+    <button onclick="compareHashes()">Compare Hashes</button>
+
+    <div id="result"></div>
+
+    <script>
+        function compareHashes() {
+            let hashList1 = document.getElementById("hashList1").value.trim().split("\n");
+            let hashList2 = document.getElementById("hashList2").value.trim().split("\n");
+
+            // Remove whitespace and empty lines
+            hashList1 = hashList1.map(h => h.trim()).filter(h => h.length > 0);
+            hashList2 = hashList2.map(h => h.trim()).filter(h => h.length > 0);
+
+            let commonHashes = hashList1.filter(hash => hashList2.includes(hash));
+
+            let resultDiv = document.getElementById("result");
+            if (commonHashes.length > 0) {
+                resultDiv.innerHTML = "<h3>✅ Matching Hashes Found:</h3><ul>" + 
+                    commonHashes.map(h => `<li>${h}</li>`).join("") + "</ul>";
+            } else {
+                resultDiv.innerHTML = "<h3>❌ No Matching Hashes Found.</h3>";
+            }
+        }
+    </script>
+</body>
+</html>
